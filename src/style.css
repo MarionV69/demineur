@@ -1,0 +1,54 @@
+/* zone de contrôle (bouton + statut) */
+#controls {
+  margin-bottom: 10px;
+}
+
+/* bouton restart */
+#restart {
+  padding: 8px 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* conteneur du jeu */
+#app {
+  display: inline-block;
+  border: 2px solid #999;
+  background: #bbb;
+  padding: 5px;
+}
+
+/* ligne de la grille */
+.row {
+  display: flex;
+}
+
+/* case (style bouton non cliqué) */
+.cell {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-weight: bold;
+  text-align: center;
+  line-height: 32px;
+  cursor: pointer;
+
+  /* effet relief */
+  background: #ccc;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #777;
+  border-bottom: 2px solid #777;
+}
+
+/* case révélée (plate) */
+.cell.revealed {
+  background: #ddd;
+  border: 1px solid #999;
+  cursor: default;
+}
+
+/* mine */
+.cell.mine {
+  background: #e57373;
+}
