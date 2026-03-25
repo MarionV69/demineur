@@ -1,9 +1,9 @@
-import { Board } from "./Board";
-import { floodFill } from "../utils/floodFill";
+import { Board } from "../models/Board";
 
 // Gère les règles du jeu
 export class Game {
   board: Board;
+
   // état global du jeu
   status: "playing" | "won" | "lost" = "playing";
 
@@ -26,7 +26,7 @@ export class Game {
     }
 
     // 🌊 propagation
-    floodFill(this.board, x, y);
+    this.board.floodFill(x, y);
 
     // 🏆 victoire
     if (this.checkWin()) {

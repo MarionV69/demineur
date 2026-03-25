@@ -1,4 +1,4 @@
-import { type Cell } from "../models/Cell";
+import { type Cell } from "./Cell";
 
 // Représente la grille du jeu (logique pure)
 export class Board {
@@ -90,5 +90,30 @@ export class Board {
   getCell(x: number, y: number): Cell | null {
     if (!this.isInBounds(x, y)) return null;
     return this.grid[y][x];
+  }
+
+  public floodFill(x: number, y: number) {
+    const stack = [{ x, y }]; // pile (version itérative)
+
+    while (stack.length > 0) {
+      const { x, y } = stack.pop()!;
+      const cell = this.getCell(x, y);
+
+      // cas d'arrêt : hors limites, déjà révélé ou mine
+      if (!cell || cell.isRevealed || cell.isMine) continue;
+
+      // on révèle la case
+      cell.isRevealed = true;
+
+      // si aucune mine autour → on propage aux 8 voisins
+      if (cell.neighborMines === 0) {
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            if (dx === 0 && dy === 0) continue;
+            stack.push({ x: x + dx, y: y + dy });
+          }
+        }
+      }
+    }
   }
 }
